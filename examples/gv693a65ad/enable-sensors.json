@@ -1,0 +1,23 @@
+[
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_remote_control",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_program_done",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_selected_program_auto_door_open",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_ado_allowed",
+  "sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_program_paused",
+  "sensor.kukhnia_posudomoechnaia_mashina_interior_light",
+  "sensor.kukhnia_posudomoechnaia_mashina_current_temperature",
+  "sensor.kukhnia_posudomoechnaia_mashina_silence_on_demand_allowed",
+  "sensor.kukhnia_posudomoechnaia_mashina_silence_on_demand",
+  "sensor.kukhnia_posudomoechnaia_mashina_permanentremotestart",
+  "sensor.kukhnia_posudomoechnaia_mashina_permanentremotestartconfirmation",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_remote_start_canceled",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f46",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f44",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f69",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f62",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f61",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f72",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f75",
+  "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f74"
+]

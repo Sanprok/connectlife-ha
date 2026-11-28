@@ -1,0 +1,489 @@
+{
+  "title": "Посудомойка",
+  "views": [
+    {
+      "title": "Управление",
+      "path": "control",
+      "icon": "mdi:dishwasher",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Gorenje GV693A65AD\nУправление и состояние • 8 программ\n\nЗапуск возможен только при разрешении дистанционного управления самой машиной."
+        },
+        {
+          "type": "grid",
+          "columns": 2,
+          "square": false,
+          "cards": [
+            {
+              "type": "tile",
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+              "name": "Состояние",
+              "icon": "mdi:dishwasher",
+              "tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_current_program_phase",
+              "name": "Этап",
+              "icon": "mdi:progress-clock",
+              "tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_current_program_remaining_time",
+              "name": "Осталось",
+              "icon": "mdi:timer-outline",
+              "tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_door",
+              "name": "Дверца",
+              "icon": "mdi:door",
+              "tap_action": {
+                "action": "more-info"
+              }
+            }
+          ]
+        },
+        {
+          "type": "entities",
+          "title": "Управление",
+          "show_header_toggle": false,
+          "entities": [
+            {
+              "entity": "select.gv693a65ad_program",
+              "name": "Программа"
+            },
+            {
+              "entity": "select.gv693a65ad_mode",
+              "name": "Режим"
+            },
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_current_program_duration",
+              "name": "Длительность"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_remote_control",
+              "name": "Разрешение дистанционного запуска"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start",
+              "name": "Отложенный запуск"
+            },
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time",
+              "name": "Заданная отсрочка"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_selected_program_auto_door_open",
+              "name": "Автооткрытие дверцы (состояние)"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "columns": 2,
+          "square": false,
+          "cards": [
+            {
+              "type": "tile",
+              "entity": "button.kukhnia_posudomoechnaia_mashina_start",
+              "name": "Запустить",
+              "icon": "mdi:play",
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "button.press",
+                "target": {
+                  "entity_id": "button.kukhnia_posudomoechnaia_mashina_start"
+                },
+                "confirmation": {
+                  "text": "Запустить выбранную программу? Проверьте загрузку, дверцу и подачу воды."
+                }
+              },
+              "icon_tap_action": {
+                "action": "perform-action",
+                "perform_action": "button.press",
+                "target": {
+                  "entity_id": "button.kukhnia_posudomoechnaia_mashina_start"
+                },
+                "confirmation": {
+                  "text": "Запустить выбранную программу? Проверьте загрузку, дверцу и подачу воды."
+                }
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "button.kukhnia_posudomoechnaia_mashina_stop",
+              "name": "Остановить",
+              "icon": "mdi:stop",
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "button.press",
+                "target": {
+                  "entity_id": "button.kukhnia_posudomoechnaia_mashina_stop"
+                },
+                "confirmation": {
+                  "text": "Остановить текущую программу?"
+                }
+              },
+              "icon_tap_action": {
+                "action": "perform-action",
+                "perform_action": "button.press",
+                "target": {
+                  "entity_id": "button.kukhnia_posudomoechnaia_mashina_stop"
+                },
+                "confirmation": {
+                  "text": "Остановить текущую программу?"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "entities",
+          "title": "Расход за текущую мойку",
+          "show_header_toggle": false,
+          "entities": [
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_water_consumption_in_running_program",
+              "name": "Вода"
+            },
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_energy_consumption_in_running_program",
+              "name": "Электроэнергия"
+            }
+          ]
+        },
+        {
+          "type": "entities",
+          "title": "Расходные материалы",
+          "show_header_toggle": false,
+          "entities": [
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_fill_salt",
+              "name": "Пополнить соль"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_rinse_aid_refill_2",
+              "name": "Пополнить ополаскиватель"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_auto_dose_refill",
+              "name": "Пополнить гель"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_clean_the_filters",
+              "name": "Очистить фильтры"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_run_self_cleaning",
+              "name": "Запустить самоочистку"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Статистика",
+      "path": "statistics",
+      "icon": "mdi:chart-line",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Расход ресурсов и история\nСчётчики контроллера с начала эксплуатации. Графики показывают зарегистрированные данные; журнал отдельных циклов и стоимость будут добавлены после проверки первой мойки."
+        },
+        {
+          "type": "grid",
+          "columns": 2,
+          "square": false,
+          "cards": [
+            {
+              "type": "tile",
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_total_water_consumption",
+              "name": "Всего воды",
+              "icon": "mdi:water",
+              "tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_total_energy_consumption",
+              "name": "Всего энергии",
+              "icon": "mdi:lightning-bolt",
+              "tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_total_number_of_cycles",
+              "name": "Циклы",
+              "icon": "mdi:counter",
+              "tap_action": {
+                "action": "more-info"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_total_run_time",
+              "name": "Часы работы",
+              "icon": "mdi:clock-outline",
+              "tap_action": {
+                "action": "more-info"
+              }
+            }
+          ]
+        },
+        {
+          "type": "history-graph",
+          "title": "Расход в текущей мойке",
+          "hours_to_show": 12,
+          "entities": [
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_water_consumption_in_running_program",
+              "name": "Вода"
+            }
+          ]
+        },
+        {
+          "type": "history-graph",
+          "title": "Энергия в текущей мойке",
+          "hours_to_show": 12,
+          "entities": [
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_energy_consumption_in_running_program",
+              "name": "Электроэнергия"
+            }
+          ]
+        },
+        {
+          "type": "history-graph",
+          "title": "Состояние и этапы",
+          "hours_to_show": 24,
+          "entities": [
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+              "name": "Состояние"
+            },
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_current_program_phase",
+              "name": "Этап"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_door",
+              "name": "Дверца"
+            }
+          ]
+        },
+        {
+          "type": "history-graph",
+          "title": "Накопительный расход воды",
+          "hours_to_show": 168,
+          "entities": [
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_total_water_consumption",
+              "name": "Вода"
+            }
+          ]
+        },
+        {
+          "type": "history-graph",
+          "title": "Накопительный расход энергии",
+          "hours_to_show": 168,
+          "entities": [
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_total_energy_consumption",
+              "name": "Энергия"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Настройки",
+      "path": "settings",
+      "icon": "mdi:cog",
+      "cards": [
+        {
+          "type": "entities",
+          "title": "Поддерживаемые настройки",
+          "show_header_toggle": false,
+          "entities": [
+            {
+              "entity": "switch.kukhnia_posudomoechnaia_mashina_auto_dose",
+              "name": "Автоматическая дозировка"
+            },
+            {
+              "entity": "select.kukhnia_posudomoechnaia_mashina_auto_dose_quantity",
+              "name": "Дозировка геля"
+            },
+            {
+              "entity": "select.kukhnia_posudomoechnaia_mashina_rinse_aid",
+              "name": "Дозировка ополаскивателя"
+            },
+            {
+              "entity": "select.kukhnia_posudomoechnaia_mashina_water_hardness",
+              "name": "Жёсткость воды"
+            },
+            {
+              "entity": "switch.kukhnia_posudomoechnaia_mashina_detergent_tab",
+              "name": "Таблетки"
+            },
+            {
+              "entity": "select.kukhnia_posudomoechnaia_mashina_feedback_volume",
+              "name": "Громкость сигналов"
+            },
+            {
+              "entity": "switch.kukhnia_posudomoechnaia_mashina_interior_light_at_power_off",
+              "name": "Подсветка при выключенной машине"
+            }
+          ]
+        },
+        {
+          "type": "markdown",
+          "content": "### Наблюдение — без команд\nТемпература, тихий режим и постоянное разрешение запуска пока не проверены в работе. Числа могут быть кодами состояния, а не физическими величинами. Не используются для автоматического управления."
+        },
+        {
+          "type": "entities",
+          "title": "Дополнительные датчики",
+          "show_header_toggle": false,
+          "entities": [
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_current_temperature",
+              "name": "Температура (исходное значение)"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_ado_allowed",
+              "name": "Разрешение автооткрытия"
+            },
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_silence_on_demand_allowed",
+              "name": "Тихий режим: разрешение (код)"
+            },
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_silence_on_demand",
+              "name": "Тихий режим (код)"
+            },
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_permanentremotestart",
+              "name": "Постоянный запуск (код)"
+            },
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_permanentremotestartconfirmation",
+              "name": "Подтверждение постоянного запуска (код)"
+            },
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_interior_light",
+              "name": "Подсветка (код)"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_program_done",
+              "name": "Программа завершена"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_program_paused",
+              "name": "Программа приостановлена"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_remote_start_canceled",
+              "name": "Дистанционный запуск отменён"
+            }
+          ]
+        },
+        {
+          "type": "history-graph",
+          "title": "Температура: проверка исходных данных",
+          "hours_to_show": 12,
+          "entities": [
+            {
+              "entity": "sensor.kukhnia_posudomoechnaia_mashina_current_temperature",
+              "name": "Исходное значение"
+            }
+          ]
+        },
+        {
+          "type": "entities",
+          "title": "Диагностика — ошибки контроллера",
+          "show_header_toggle": false,
+          "entities": [
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f10_overfilling_water_1"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f11_water_outlet_fault"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f12_water_inlet_fault_1"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f40_inlet_valve_leakage"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f41_heater_fault_1"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f42_temperature_sensor_fault"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f43_pressure_sensor_fault"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f44"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f45_diverter_fault"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f46"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f52_water_level_fault"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f54_overfilling_water_2"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f56_circulation_pump_fault"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f61"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f62"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f65_display_board_fault"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f67_water_inlet_fault_2"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_f68_drain_pump_fault"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f69"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f72"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f74"
+            },
+            {
+              "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f75"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
