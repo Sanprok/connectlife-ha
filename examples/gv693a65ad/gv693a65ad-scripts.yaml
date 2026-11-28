@@ -13,7 +13,7 @@
         "if": [
           {
             "condition": "template",
-            "value_template": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','off') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_remote_control','on') and states('sensor.kukhnia_posudomoechnaia_mashina_current_program_phase') in ['program_not_selected','program_selected','idle'] and states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night'] and has_value('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start') and has_value('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time') and has_value('input_number.gv693a65ad_delay_hours') and requested is number and requested>=0 and requested<=24 and requested==requested|int and is_state('script.gv693a65ad_start','off') }}"
+            "value_template": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','off') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_remote_control','on') and states('sensor.kukhnia_posudomoechnaia_mashina_current_program_phase') in ['program_not_selected','program_selected','idle'] and states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night'] and has_value('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start') and has_value('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time') and has_value('input_number.gv693a65ad_delay_hours') and requested is number and requested>=0 and requested<=24 and requested==requested|int and is_state('script.gv693a65ad_start','off') and is_state('script.gv693a65ad_run_schedule','off') }}"
           }
         ],
         "then": [
@@ -104,7 +104,7 @@
         "if": [
           {
             "condition": "template",
-            "value_template": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','off') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_remote_control','on') and has_value('select.kukhnia_posudomoechnaia_mashina_selected_program') and states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night', 'clean'] and states('button.kukhnia_posudomoechnaia_mashina_start')!='unavailable' and is_state('script.gv693a65ad_set_delay','off') }}"
+            "value_template": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','off') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_remote_control','on') and has_value('select.kukhnia_posudomoechnaia_mashina_selected_program') and states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night', 'clean'] and states('button.kukhnia_posudomoechnaia_mashina_start')!='unavailable' and is_state('script.gv693a65ad_set_delay','off') and is_state('script.gv693a65ad_run_schedule','off') }}"
           }
         ],
         "then": [
@@ -122,6 +122,249 @@
               "notification_id": "gv693a65ad_delay_result",
               "title": "Gorenje — отложенный запуск",
               "message": "Запуск не отправлен: проверьте дверцу, разрешение дистанционного запуска и состояние машины."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "gv693a65ad_run_schedule": {
+    "alias": "Посудомойка — выполнение расписания",
+    "mode": "single",
+    "icon": "mdi:calendar-clock",
+    "sequence": [
+      {
+        "variables": {
+          "chosen_program": "{{ states('input_select.gv693a65ad_schedule_program') }}",
+          "chosen_mode": "{{ states('input_select.gv693a65ad_schedule_mode') }}",
+          "requested_program": "{{ {'Автоматическая': 'auto', 'ECO': 'eco', '1 час': 'one_hour', 'Интенсивная': 'intensive', 'Стекло': 'glass', 'Гигиена': 'hygiene', 'Ночная': 'night'}.get(states('input_select.gv693a65ad_schedule_program'),'invalid') }}",
+          "requested_mode": "{{ {'Обычный': 'normal', 'Ускоренный': 'fast'}.get(states('input_select.gv693a65ad_schedule_mode'),'invalid') }}"
+        }
+      },
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ not ((is_state('input_boolean.gv693a65ad_schedule_enabled','on') and is_state('input_boolean.gv693a65ad_schedule_verified','on')) and is_state(['input_boolean.gv693a65ad_schedule_mon', 'input_boolean.gv693a65ad_schedule_tue', 'input_boolean.gv693a65ad_schedule_wed', 'input_boolean.gv693a65ad_schedule_thu', 'input_boolean.gv693a65ad_schedule_fri', 'input_boolean.gv693a65ad_schedule_sat', 'input_boolean.gv693a65ad_schedule_sun'][now().weekday()],'on') and states('input_text.gv693a65ad_schedule_last_date')!=now().date()|string) }}"
+          }
+        ],
+        "then": [
+          {
+            "action": "persistent_notification.create",
+            "data": {
+              "notification_id": "gv693a65ad_schedule_result",
+              "title": "Gorenje — запуск по расписанию",
+              "message": "Расписание выключено, день не выбран или попытка сегодня уже была."
+            }
+          },
+          {
+            "stop": "Расписание выключено, день не выбран или попытка сегодня уже была."
+          }
+        ]
+      },
+      {
+        "action": "input_text.set_value",
+        "target": {
+          "entity_id": "input_text.gv693a65ad_schedule_last_date"
+        },
+        "data": {
+          "value": "{{ now().date()|string }}"
+        }
+      },
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ not ((is_state('input_boolean.gv693a65ad_schedule_enabled','on') and is_state('input_boolean.gv693a65ad_schedule_verified','on')) and is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','off') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_remote_control','on') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','off') and is_state('sensor.kukhnia_posudomoechnaia_mashina_permanentremotestart','2') and is_state('sensor.kukhnia_posudomoechnaia_mashina_permanentremotestartconfirmation','3') and states('sensor.kukhnia_posudomoechnaia_mashina_current_program_phase') in ['program_not_selected','program_selected'] and is_state('script.gv693a65ad_start','off') and is_state('script.gv693a65ad_set_delay','off') and states('button.kukhnia_posudomoechnaia_mashina_start')!='unavailable' and requested_program in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night'] and requested_mode in ['normal','fast'] and (requested_mode=='normal' or requested_program in ['eco','one_hour','intensive']) and requested_program in (state_attr('select.kukhnia_posudomoechnaia_mashina_selected_program','options') or []) and requested_mode in (state_attr('select.kukhnia_posudomoechnaia_mashina_mode','options') or []) and states('input_select.gv693a65ad_schedule_program') == chosen_program and states('input_select.gv693a65ad_schedule_mode') == chosen_mode and is_state(['input_boolean.gv693a65ad_schedule_mon', 'input_boolean.gv693a65ad_schedule_tue', 'input_boolean.gv693a65ad_schedule_wed', 'input_boolean.gv693a65ad_schedule_thu', 'input_boolean.gv693a65ad_schedule_fri', 'input_boolean.gv693a65ad_schedule_sat', 'input_boolean.gv693a65ad_schedule_sun'][now().weekday()],'on')) }}"
+          }
+        ],
+        "then": [
+          {
+            "action": "persistent_notification.create",
+            "data": {
+              "notification_id": "gv693a65ad_schedule_result",
+              "title": "Gorenje — запуск по расписанию",
+              "message": "Пропуск мойки: проверьте дверцу, постоянное разрешение, состояние машины, отсрочку и совместимость режима. Повтора не будет."
+            }
+          },
+          {
+            "stop": "Пропуск мойки: проверьте дверцу, постоянное разрешение, состояние машины, отсрочку и совместимость режима. Повтора не будет."
+          }
+        ]
+      },
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ states('select.kukhnia_posudomoechnaia_mashina_selected_program') != requested_program }}"
+          }
+        ],
+        "then": [
+          {
+            "action": "select.select_option",
+            "target": {
+              "entity_id": "select.kukhnia_posudomoechnaia_mashina_selected_program"
+            },
+            "data": {
+              "option": "{{ requested_program }}"
+            },
+            "continue_on_error": true
+          },
+          {
+            "wait_template": "{{ states('select.kukhnia_posudomoechnaia_mashina_selected_program') == requested_program }}",
+            "timeout": "00:00:45",
+            "continue_on_timeout": true
+          },
+          {
+            "if": [
+              {
+                "condition": "template",
+                "value_template": "{{ not (wait.completed) }}"
+              }
+            ],
+            "then": [
+              {
+                "action": "persistent_notification.create",
+                "data": {
+                  "notification_id": "gv693a65ad_schedule_result",
+                  "title": "Gorenje — запуск по расписанию",
+                  "message": "Не подтверждён выбор программы. Запуск отменён."
+                }
+              },
+              {
+                "stop": "Не подтверждён выбор программы. Запуск отменён."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ not ((is_state('input_boolean.gv693a65ad_schedule_enabled','on') and is_state('input_boolean.gv693a65ad_schedule_verified','on')) and is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','off') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_remote_control','on') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','off') and is_state('sensor.kukhnia_posudomoechnaia_mashina_permanentremotestart','2') and is_state('sensor.kukhnia_posudomoechnaia_mashina_permanentremotestartconfirmation','3') and states('sensor.kukhnia_posudomoechnaia_mashina_current_program_phase') in ['program_not_selected','program_selected'] and is_state('script.gv693a65ad_start','off') and is_state('script.gv693a65ad_set_delay','off') and states('button.kukhnia_posudomoechnaia_mashina_start')!='unavailable' and requested_program in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night'] and requested_mode in ['normal','fast'] and (requested_mode=='normal' or requested_program in ['eco','one_hour','intensive']) and requested_program in (state_attr('select.kukhnia_posudomoechnaia_mashina_selected_program','options') or []) and requested_mode in (state_attr('select.kukhnia_posudomoechnaia_mashina_mode','options') or []) and states('input_select.gv693a65ad_schedule_program') == chosen_program and states('input_select.gv693a65ad_schedule_mode') == chosen_mode and is_state(['input_boolean.gv693a65ad_schedule_mon', 'input_boolean.gv693a65ad_schedule_tue', 'input_boolean.gv693a65ad_schedule_wed', 'input_boolean.gv693a65ad_schedule_thu', 'input_boolean.gv693a65ad_schedule_fri', 'input_boolean.gv693a65ad_schedule_sat', 'input_boolean.gv693a65ad_schedule_sun'][now().weekday()],'on')) }}"
+          }
+        ],
+        "then": [
+          {
+            "action": "persistent_notification.create",
+            "data": {
+              "notification_id": "gv693a65ad_schedule_result",
+              "title": "Gorenje — запуск по расписанию",
+              "message": "Готовность изменилась после выбора программы. Запуск отменён."
+            }
+          },
+          {
+            "stop": "Готовность изменилась после выбора программы. Запуск отменён."
+          }
+        ]
+      },
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ states('select.kukhnia_posudomoechnaia_mashina_mode') != requested_mode }}"
+          }
+        ],
+        "then": [
+          {
+            "action": "select.select_option",
+            "target": {
+              "entity_id": "select.kukhnia_posudomoechnaia_mashina_mode"
+            },
+            "data": {
+              "option": "{{ requested_mode }}"
+            },
+            "continue_on_error": true
+          },
+          {
+            "wait_template": "{{ states('select.kukhnia_posudomoechnaia_mashina_mode') == requested_mode }}",
+            "timeout": "00:00:45",
+            "continue_on_timeout": true
+          },
+          {
+            "if": [
+              {
+                "condition": "template",
+                "value_template": "{{ not (wait.completed) }}"
+              }
+            ],
+            "then": [
+              {
+                "action": "persistent_notification.create",
+                "data": {
+                  "notification_id": "gv693a65ad_schedule_result",
+                  "title": "Gorenje — запуск по расписанию",
+                  "message": "Не подтверждён выбор режима. Запуск отменён."
+                }
+              },
+              {
+                "stop": "Не подтверждён выбор режима. Запуск отменён."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "delay": "00:00:10"
+      },
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ not ((is_state('input_boolean.gv693a65ad_schedule_enabled','on') and is_state('input_boolean.gv693a65ad_schedule_verified','on')) and is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','off') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_remote_control','on') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','off') and is_state('sensor.kukhnia_posudomoechnaia_mashina_permanentremotestart','2') and is_state('sensor.kukhnia_posudomoechnaia_mashina_permanentremotestartconfirmation','3') and states('sensor.kukhnia_posudomoechnaia_mashina_current_program_phase') in ['program_not_selected','program_selected'] and is_state('script.gv693a65ad_start','off') and is_state('script.gv693a65ad_set_delay','off') and states('button.kukhnia_posudomoechnaia_mashina_start')!='unavailable' and requested_program in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night'] and requested_mode in ['normal','fast'] and (requested_mode=='normal' or requested_program in ['eco','one_hour','intensive']) and requested_program in (state_attr('select.kukhnia_posudomoechnaia_mashina_selected_program','options') or []) and requested_mode in (state_attr('select.kukhnia_posudomoechnaia_mashina_mode','options') or []) and states('input_select.gv693a65ad_schedule_program') == chosen_program and states('input_select.gv693a65ad_schedule_mode') == chosen_mode and is_state(['input_boolean.gv693a65ad_schedule_mon', 'input_boolean.gv693a65ad_schedule_tue', 'input_boolean.gv693a65ad_schedule_wed', 'input_boolean.gv693a65ad_schedule_thu', 'input_boolean.gv693a65ad_schedule_fri', 'input_boolean.gv693a65ad_schedule_sat', 'input_boolean.gv693a65ad_schedule_sun'][now().weekday()],'on') and states('select.kukhnia_posudomoechnaia_mashina_selected_program')==requested_program and states('select.kukhnia_posudomoechnaia_mashina_mode')==requested_mode) }}"
+          }
+        ],
+        "then": [
+          {
+            "action": "persistent_notification.create",
+            "data": {
+              "notification_id": "gv693a65ad_schedule_result",
+              "title": "Gorenje — запуск по расписанию",
+              "message": "Итоговая проверка готовности не пройдена. Запуск отменён."
+            }
+          },
+          {
+            "stop": "Итоговая проверка готовности не пройдена. Запуск отменён."
+          }
+        ]
+      },
+      {
+        "action": "button.press",
+        "target": {
+          "entity_id": "button.kukhnia_posudomoechnaia_mashina_start"
+        },
+        "continue_on_error": true
+      },
+      {
+        "wait_template": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','running') or is_state('sensor.kukhnia_posudomoechnaia_mashina_current_program_phase','prewash') or is_state('sensor.kukhnia_posudomoechnaia_mashina_current_program_phase','wash') or is_state('sensor.kukhnia_posudomoechnaia_mashina_current_program_phase','preheat') }}",
+        "timeout": "00:02:00",
+        "continue_on_timeout": true
+      },
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ wait.completed }}"
+          }
+        ],
+        "then": [
+          {
+            "action": "persistent_notification.create",
+            "data": {
+              "notification_id": "gv693a65ad_schedule_result",
+              "title": "Gorenje — запуск по расписанию",
+              "message": "Мойка по расписанию запущена: {{ chosen_program }}, {{ chosen_mode }}."
+            }
+          }
+        ],
+        "else": [
+          {
+            "action": "persistent_notification.create",
+            "data": {
+              "notification_id": "gv693a65ad_schedule_result",
+              "title": "Gorenje — запуск по расписанию",
+              "message": "Запуск по расписанию не подтверждён контроллером. Проверьте машину. Повтор не выполнялся."
             }
           }
         ]

@@ -235,6 +235,130 @@
       "show_icon_and_title": true
     },
     {
+      "title": "Расписание",
+      "path": "schedule",
+      "icon": "mdi:calendar-clock",
+      "type": "sections",
+      "max_columns": 3,
+      "dense_section_placement": true,
+      "show_icon_and_title": true,
+      "sections": [
+        {
+          "type": "grid",
+          "column_span": 1,
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Автозапуск",
+              "icon": "mdi:calendar-clock",
+              "heading_style": "title"
+            },
+            {
+              "type": "markdown",
+              "content": "<ha-alert alert-type=\"warning\">Автоматический запуск пока заблокирован до испытания первой мойки. Перед переходом на расписание Home Assistant отключите расписание в ConnectLife.TRIR.</ha-alert>",
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "entities",
+              "title": "Настройка",
+              "show_header_toggle": false,
+              "entities": [
+                {
+                  "entity": "input_boolean.gv693a65ad_schedule_enabled",
+                  "name": "Включить расписание"
+                },
+                {
+                  "entity": "input_datetime.gv693a65ad_schedule_time",
+                  "name": "Время запуска"
+                },
+                {
+                  "entity": "input_select.gv693a65ad_schedule_program",
+                  "name": "Программа"
+                },
+                {
+                  "entity": "input_select.gv693a65ad_schedule_mode",
+                  "name": "Режим"
+                }
+              ],
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "Ускоренный режим доступен только для ECO, «1 час» и интенсивной программы. Самоочистка исключена из регулярного расписания.",
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "column_span": 1,
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Дни недели",
+              "icon": "mdi:calendar-week",
+              "heading_style": "title"
+            },
+            {
+              "type": "entities",
+              "title": "Выберите дни",
+              "show_header_toggle": false,
+              "entities": [
+                "input_boolean.gv693a65ad_schedule_mon",
+                "input_boolean.gv693a65ad_schedule_tue",
+                "input_boolean.gv693a65ad_schedule_wed",
+                "input_boolean.gv693a65ad_schedule_thu",
+                "input_boolean.gv693a65ad_schedule_fri",
+                "input_boolean.gv693a65ad_schedule_sat",
+                "input_boolean.gv693a65ad_schedule_sun"
+              ],
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "column_span": 1,
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Готовность и правила",
+              "icon": "mdi:shield-check",
+              "heading_style": "title"
+            },
+            {
+              "type": "markdown",
+              "content": "{% set enabled=is_state('input_boolean.gv693a65ad_schedule_enabled','on') %}\n{% set p='kukhnia_posudomoechnaia_mashina_' %}\n{% set mode=states('input_select.gv693a65ad_schedule_mode') %}\n{% set program=states('input_select.gv693a65ad_schedule_program') %}\n{% if not is_state('input_boolean.gv693a65ad_schedule_verified','on') %}<ha-alert alert-type=\"info\">Испытания не завершены: отправка команд по расписанию заблокирована.</ha-alert>{% elif enabled %}<ha-alert alert-type=\"info\">Расписание включено.</ha-alert>{% else %}<ha-alert alert-type=\"info\">Расписание выключено. Автоматических запусков нет.</ha-alert>{% endif %}\n\n{% if mode=='Ускоренный' and program not in ['ECO','1 час','Интенсивная'] %}<ha-alert alert-type=\"warning\">Выбранный режим не поддерживается программой.</ha-alert>{% endif %}\n{% if not is_state('binary_sensor.'+p+'door','off') %}<ha-alert alert-type=\"warning\">Дверца не подтверждена как закрытая.</ha-alert>{% endif %}\n{% if not is_state('binary_sensor.'+p+'remote_control','on') %}<ha-alert alert-type=\"warning\">Нет разрешения дистанционного запуска.</ha-alert>{% endif %}\n{% if not (is_state('sensor.'+p+'permanentremotestart','2') and is_state('sensor.'+p+'permanentremotestartconfirmation','3')) %}<ha-alert alert-type=\"warning\">Постоянный режим не подтверждён.</ha-alert>{% endif %}\n{% if not is_state('binary_sensor.'+p+'delay_start','off') %}<ha-alert alert-type=\"warning\">Активна отсрочка или её состояние неизвестно.</ha-alert>{% endif %}\n{% if not is_state('sensor.'+p+'device_status','idle') %}<ha-alert alert-type=\"info\">Машина не в ожидании.</ha-alert>{% endif %}\n\nПоследняя попытка: {{ states('input_text.gv693a65ad_schedule_last_date') if states('input_text.gv693a65ad_schedule_last_date')|length==10 else 'нет' }}",
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "Одна попытка в выбранный день по московскому времени. Если запуск невозможен, появится уведомление. Пропущенный запуск не повторяется и не переносится после перезагрузки. Включайте только для подготовленной машины.",
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "Статистика",
       "path": "statistics",
       "icon": "mdi:chart-line",

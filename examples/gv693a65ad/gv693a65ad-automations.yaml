@@ -141,5 +141,27 @@
         }
       }
     ]
+  },
+  {
+    "id": "gv693a65ad_weekly_schedule_v1",
+    "alias": "Посудомойка — недельное расписание",
+    "mode": "single",
+    "triggers": [
+      {
+        "trigger": "time",
+        "at": "input_datetime.gv693a65ad_schedule_time"
+      }
+    ],
+    "conditions": [
+      {
+        "condition": "template",
+        "value_template": "{{ (is_state('input_boolean.gv693a65ad_schedule_enabled','on') and is_state('input_boolean.gv693a65ad_schedule_verified','on')) and is_state(['input_boolean.gv693a65ad_schedule_mon', 'input_boolean.gv693a65ad_schedule_tue', 'input_boolean.gv693a65ad_schedule_wed', 'input_boolean.gv693a65ad_schedule_thu', 'input_boolean.gv693a65ad_schedule_fri', 'input_boolean.gv693a65ad_schedule_sat', 'input_boolean.gv693a65ad_schedule_sun'][now().weekday()],'on') and states('input_text.gv693a65ad_schedule_last_date')!=now().date()|string }}"
+      }
+    ],
+    "actions": [
+      {
+        "action": "script.gv693a65ad_run_schedule"
+      }
+    ]
   }
 ]

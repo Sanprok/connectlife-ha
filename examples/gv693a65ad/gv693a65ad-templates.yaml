@@ -5,13 +5,13 @@
         "name": "Программа мойки Gorenje",
         "unique_id": "gv693a65ad_program_safe_v1",
         "default_entity_id": "select.gv693a65ad_program",
-        "availability": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status', 'idle') and has_value('select.kukhnia_posudomoechnaia_mashina_selected_program') }}",
+        "availability": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status', 'idle') and has_value('select.kukhnia_posudomoechnaia_mashina_selected_program') and is_state('script.gv693a65ad_run_schedule','off') }}",
         "state": "{{ {'auto': 'Автоматическая', 'eco': 'ECO', 'one_hour': '1 час', 'intensive': 'Интенсивная', 'glass': 'Стекло', 'hygiene': 'Гигиена', 'night': 'Ночная', 'clean': 'Самоочистка'}.get(states('select.kukhnia_posudomoechnaia_mashina_selected_program')) }}",
         "options": "{{ ['Автоматическая', 'ECO', '1 час', 'Интенсивная', 'Стекло', 'Гигиена', 'Ночная', 'Самоочистка'] }}",
         "select_option": [
           {
             "condition": "template",
-            "value_template": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and option in ['Автоматическая', 'ECO', '1 час', 'Интенсивная', 'Стекло', 'Гигиена', 'Ночная', 'Самоочистка'] and {'Автоматическая': 'auto', 'ECO': 'eco', '1 час': 'one_hour', 'Интенсивная': 'intensive', 'Стекло': 'glass', 'Гигиена': 'hygiene', 'Ночная': 'night', 'Самоочистка': 'clean'}.get(option) in (state_attr('select.kukhnia_posudomoechnaia_mashina_selected_program','options') or []) }}"
+            "value_template": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and option in ['Автоматическая', 'ECO', '1 час', 'Интенсивная', 'Стекло', 'Гигиена', 'Ночная', 'Самоочистка'] and {'Автоматическая': 'auto', 'ECO': 'eco', '1 час': 'one_hour', 'Интенсивная': 'intensive', 'Стекло': 'glass', 'Гигиена': 'hygiene', 'Ночная': 'night', 'Самоочистка': 'clean'}.get(option) in (state_attr('select.kukhnia_posudomoechnaia_mashina_selected_program','options') or []) and is_state('script.gv693a65ad_run_schedule','off') }}"
           },
           {
             "action": "select.select_option",
@@ -28,13 +28,13 @@
         "name": "Режим мойки Gorenje",
         "unique_id": "gv693a65ad_mode_safe_v1",
         "default_entity_id": "select.gv693a65ad_mode",
-        "availability": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and has_value('select.kukhnia_posudomoechnaia_mashina_mode') and states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night', 'clean'] }}",
+        "availability": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and has_value('select.kukhnia_posudomoechnaia_mashina_mode') and states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night', 'clean'] and is_state('script.gv693a65ad_run_schedule','off') }}",
         "state": "{{ {'normal': 'Обычный', 'fast': 'Ускоренный'}.get(states('select.kukhnia_posudomoechnaia_mashina_mode')) }}",
         "options": "{{ ['Обычный','Ускоренный'] if states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['eco', 'one_hour', 'intensive'] else ['Обычный'] }}",
         "select_option": [
           {
             "condition": "template",
-            "value_template": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and has_value('select.kukhnia_posudomoechnaia_mashina_mode') and states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night', 'clean'] and (option == 'Обычный' or (option == 'Ускоренный' and states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['eco', 'one_hour', 'intensive'])) and {'Обычный': 'normal', 'Ускоренный': 'fast'}.get(option) in (state_attr('select.kukhnia_posudomoechnaia_mashina_mode','options') or []) }}"
+            "value_template": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and has_value('select.kukhnia_posudomoechnaia_mashina_mode') and states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night', 'clean'] and (option == 'Обычный' or (option == 'Ускоренный' and states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['eco', 'one_hour', 'intensive'])) and {'Обычный': 'normal', 'Ускоренный': 'fast'}.get(option) in (state_attr('select.kukhnia_posudomoechnaia_mashina_mode','options') or []) and is_state('script.gv693a65ad_run_schedule','off') }}"
           },
           {
             "action": "select.select_option",

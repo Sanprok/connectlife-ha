@@ -1,0 +1,39 @@
+{
+  "gv693a65ad_schedule_enabled": {
+    "name": "Расписание включено",
+    "icon": "mdi:calendar-check"
+  },
+  "gv693a65ad_schedule_mon": {
+    "name": "Понедельник",
+    "icon": "mdi:calendar"
+  },
+  "gv693a65ad_schedule_tue": {
+    "name": "Вторник",
+    "icon": "mdi:calendar"
+  },
+  "gv693a65ad_schedule_wed": {
+    "name": "Среда",
+    "icon": "mdi:calendar"
+  },
+  "gv693a65ad_schedule_thu": {
+    "name": "Четверг",
+    "icon": "mdi:calendar"
+  },
+  "gv693a65ad_schedule_fri": {
+    "name": "Пятница",
+    "icon": "mdi:calendar"
+  },
+  "gv693a65ad_schedule_sat": {
+    "name": "Суббота",
+    "icon": "mdi:calendar"
+  },
+  "gv693a65ad_schedule_sun": {
+    "name": "Воскресенье",
+    "icon": "mdi:calendar"
+  },
+  "gv693a65ad_schedule_verified": {
+    "name": "Расписание: разрешение после испытаний",
+    "initial": false,
+    "icon": "mdi:shield-check"
+  }
+}
