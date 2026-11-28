@@ -198,7 +198,7 @@
       "cards": [
         {
           "type": "markdown",
-          "content": "## Расход ресурсов и история\nСчётчики контроллера с начала эксплуатации. Графики показывают зарегистрированные данные; журнал отдельных циклов и стоимость будут добавлены после проверки первой мойки."
+          "content": "## Расход ресурсов и история\nСчётчики контроллера с начала эксплуатации. Графики показывают зарегистрированные данные. Журнал ниже сохраняется отдельно от истории Home Assistant."
         },
         {
           "type": "grid",
@@ -482,6 +482,21 @@
               "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f75"
             }
           ]
+        }
+      ]
+    },
+    {
+      "title": "Журнал",
+      "path": "journal",
+      "icon": "mdi:clipboard-list-outline",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "## Журнал моек\n{% set sensor = 'sensor.gv693a65ad_journal' %}\n{% set labels = {'auto':'Автоматическая','eco':'ECO','one_hour':'1 час','intensive':'Интенсивная','glass':'Стекло','hygiene':'Гигиена','night':'Ночная','clean':'Самоочистка'} %}\n{% set states_ru = {'finished':'Завершена','counter_recorded':'Учтена счётчиком','unconfirmed':'Завершение не подтверждено','fault':'Ошибка','running':'Выполняется','paused':'Пауза','settling':'Получение итоговых показаний'} %}\n{% if state_attr(sensor,'ok') != true or not has_value(sensor) %}\nЖурнал пока недоступен. Проверьте состояние датчика.\n{% else %}\n**Записано наблюдений:** {{ states(sensor) }} · **Подтверждено:** {{ state_attr(sensor,'confirmed') }}\n{% set a=state_attr(sensor,'active') %}\n{% if a %}\n### Текущая мойка №{{ a.id }}\n{{ labels.get(a.program,'Не определена') }} · {{ states_ru.get(a.state,a.state) }}\n\nНачало: {{ a.start }}\n{% endif %}\n{% set rows=state_attr(sensor,'recent') or [] %}\n{% if not rows %}\nПока нет завершённых наблюдений. Первая мойка будет зарегистрирована автоматически.\n{% endif %}\n{% for r in rows %}\n---\n**№{{ r.id }} · {{ labels.get(r.program,'Не определена') }}** — {{ states_ru.get(r.state,r.state) }}\n\n{{ r.start }} → {{ r.end or '—' }}{% if r.duration_min is not none %} · {{ r.duration_min }} мин{% endif %}\n\n💧 {{ (r.water_l|string ~ ' л') if r.water_l is not none else 'нет данных' }} · ⚡ {{ (r.energy_kwh|string ~ ' кВт·ч') if r.energy_kwh is not none else 'нет данных' }}{% if r.gap %} · неполные данные{% endif %}\n{% endfor %}\n{% endif %}\n"
+        },
+        {
+          "type": "markdown",
+          "content": "## Как учитывается расход\nИспользуются изменения накопительных счётчиков контроллера. Отсутствующие или неподтверждённые значения не заменяются нулями. Итог появляется после получения стабильных показаний (обычно через 2–3 минуты после завершения). Последние 15 записей показаны здесь, полный журнал хранится отдельно.\n\n{% set n=state_attr('sensor.gv693a65ad_journal','exception_count') or 0 %}\n{% if n > 0 %}\n**Требуют проверки: {{ n }} событий счётчика.** Они не создают вымышленные мойки.\n{% endif %}\nРасчёт стоимости будет добавлен после указания тарифов.\n"
         }
       ]
     }

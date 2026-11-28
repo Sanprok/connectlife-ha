@@ -1,0 +1,22 @@
+[
+  {
+    "sensor": {
+      "name": "GV693A65AD journal",
+      "unique_id": "gv693a65ad_cycle_journal_v1",
+      "command": "python3 /config/gv693a65ad-journal/journal.py collect",
+      "scan_interval": 60,
+      "command_timeout": 20,
+      "value_template": "{{ value_json.observed if value_json.ok else 'unavailable' }}",
+      "json_attributes": [
+        "ok",
+        "confirmed",
+        "counter",
+        "recent",
+        "active",
+        "exceptions",
+        "exception_count",
+        "error"
+      ]
+    }
+  }
+]
