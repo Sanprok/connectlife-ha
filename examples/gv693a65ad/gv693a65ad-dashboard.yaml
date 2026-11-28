@@ -6,11 +6,11 @@
       "path": "control",
       "icon": "mdi:dishwasher",
       "type": "sections",
-      "max_columns": 4,
+      "max_columns": 3,
       "sections": [
         {
           "type": "grid",
-          "column_span": 2,
+          "column_span": 1,
           "cards": [
             {
               "type": "heading",
@@ -20,7 +20,7 @@
             },
             {
               "type": "markdown",
-              "content": "{% set status = states('sensor.kukhnia_posudomoechnaia_mashina_device_status') %}\n{% set phase = states('sensor.kukhnia_posudomoechnaia_mashina_current_program_phase') %}\n{% set status_names={'idle':'Ожидание','running':'Работает','pause':'Пауза','failure':'Неисправность','service':'Сервисный режим','production':'Производственный режим'} %}\n{% set phases={'program_not_selected':'Программа не выбрана','program_selected':'Программа выбрана','delay_start_waiting':'Ожидание запуска','preheat':'Нагрев','preheat_finished':'Нагрев завершён','prewash':'Предварительная мойка','wash':'Мойка','drying':'Сушка','finished':'Завершено','ventilating':'Вентиляция'} %}\n# {{ status_names.get(status,'Нет данных') }}\n{{ phases.get(phase,'Этап не определён') }}\n\n**Дверца:** {{ 'Открыта' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','on') else 'Закрыта' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','off') else 'Нет данных' }}\n\n**Оставшееся время:** {% set n=states('sensor.kukhnia_posudomoechnaia_mashina_current_program_remaining_time')|int(-1) %}{{ ((n//60)|string ~ ' ч ' ~ (n%60)|string ~ ' мин') if n>=0 else '—' }}",
+              "content": "{% set status = states('sensor.kukhnia_posudomoechnaia_mashina_device_status') %}\n{% set phase = states('sensor.kukhnia_posudomoechnaia_mashina_current_program_phase') %}\n{% set status_names={'idle':'Ожидание','running':'Работает','pause':'Пауза','failure':'Неисправность','service':'Сервисный режим','production':'Производственный режим'} %}\n{% set phases={'program_not_selected':'Программа не выбрана','program_selected':'Программа выбрана','delay_start_waiting':'Ожидание запуска','preheat':'Нагрев','preheat_finished':'Нагрев завершён','prewash':'Предварительная мойка','wash':'Мойка','rinsing':'Полоскание','drying':'Сушка','finished':'Завершено','ventilating':'Вентиляция'} %}\n# {{ status_names.get(status,'Нет данных') }}\n{{ phases.get(phase,'Этап не определён') }}\n\n**Дверца:** {{ 'Открыта' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','on') else 'Закрыта' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','off') else 'Нет данных' }}\n\n**Оставшееся время:** {% set n=states('sensor.kukhnia_posudomoechnaia_mashina_current_program_remaining_time')|int(-1) %}{{ ((n//60)|string ~ ' ч ' ~ (n%60)|string ~ ' мин') if n>=0 else '—' }}",
               "grid_options": {
                 "columns": "full",
                 "rows": "auto"
@@ -63,7 +63,8 @@
                     "confirmation": {
                       "text": "Запустить выбранную программу? Проверьте загрузку, дверцу и подачу воды."
                     }
-                  }
+                  },
+                  "hide_state": true
                 },
                 {
                   "type": "tile",
@@ -89,7 +90,8 @@
                     "confirmation": {
                       "text": "Остановить текущую программу?"
                     }
-                  }
+                  },
+                  "hide_state": true
                 }
               ],
               "grid_options": {
@@ -101,7 +103,7 @@
         },
         {
           "type": "grid",
-          "column_span": 2,
+          "column_span": 1,
           "cards": [
             {
               "type": "heading",
@@ -134,7 +136,7 @@
             },
             {
               "type": "markdown",
-              "content": "**Автооткрытие дверцы (TotalDry):** {{ 'Включено' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_selected_program_auto_door_open','on') else 'Выключено' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_selected_program_auto_door_open','off') else 'Нет данных' }}\n\n**Отложенный запуск:** {{ 'Включён' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','on') else 'Выключен' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','off') else 'Нет данных' }}\n{% if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','on') and has_value('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time') %}\nЗаданная отсрочка: {{ states('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time') }} ч\n{% endif %}\n\nНастройка этих функций из панели пока не проверена.",
+              "content": "**Автооткрытие дверцы (TotalDry):** {{ 'Включено' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_selected_program_auto_door_open','on') else 'Выключено' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_selected_program_auto_door_open','off') else 'Нет данных' }}\n\n**Отложенный запуск:** {{ 'Включён' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','on') else 'Выключен' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','off') else 'Нет данных' }}\n{% if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','on') and has_value('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time') %}\nЗаданная отсрочка: {{ states('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time') }} ч\n{% endif %}\n\nИзменение этих функций пока доступно на самой машине.",
               "grid_options": {
                 "columns": "full",
                 "rows": "auto"
@@ -163,7 +165,7 @@
         },
         {
           "type": "grid",
-          "column_span": 4,
+          "column_span": 1,
           "cards": [
             {
               "type": "heading",
@@ -190,7 +192,7 @@
       "path": "statistics",
       "icon": "mdi:chart-line",
       "type": "sections",
-      "max_columns": 4,
+      "max_columns": 3,
       "sections": [
         {
           "type": "grid",
@@ -203,7 +205,7 @@
             },
             {
               "type": "markdown",
-              "content": "## Расход ресурсов и история\nСчётчики контроллера с начала эксплуатации. Графики показывают зарегистрированные данные. Журнал ниже сохраняется отдельно от истории Home Assistant.",
+              "content": "Накопительные счётчики машины с начала эксплуатации.",
               "grid_options": {
                 "columns": "full",
                 "rows": "auto"
@@ -255,39 +257,9 @@
                 "columns": "full",
                 "rows": "auto"
               }
-            },
-            {
-              "type": "history-graph",
-              "title": "Расход в текущей мойке",
-              "hours_to_show": 12,
-              "entities": [
-                {
-                  "entity": "sensor.kukhnia_posudomoechnaia_mashina_water_consumption_in_running_program",
-                  "name": "Вода"
-                }
-              ],
-              "grid_options": {
-                "columns": "full",
-                "rows": "auto"
-              }
-            },
-            {
-              "type": "history-graph",
-              "title": "Энергия в текущей мойке",
-              "hours_to_show": 12,
-              "entities": [
-                {
-                  "entity": "sensor.kukhnia_posudomoechnaia_mashina_energy_consumption_in_running_program",
-                  "name": "Электроэнергия"
-                }
-              ],
-              "grid_options": {
-                "columns": "full",
-                "rows": "auto"
-              }
             }
           ],
-          "column_span": 2
+          "column_span": 1
         },
         {
           "type": "grid",
@@ -300,7 +272,7 @@
             },
             {
               "type": "markdown",
-              "content": "Календарные периоды по московскому времени. Вода и энергия суммируются по доступным данным; стоимость — только по циклам с обоими измерениями и **текущим** тарифам.",
+              "content": "{% set e=states('input_number.gv693a65ad_electricity_tariff')|float(0) %}\n{% set w=states('input_number.gv693a65ad_water_tariff')|float(0) %}\n{% set s=state_attr('sensor.gv693a65ad_journal','statistics') %}\n{% if s is mapping and state_attr('sensor.gv693a65ad_journal','ok') == true %}\n| Период | Моек | л | кВт·ч | ₽ |\n|:--|--:|--:|--:|--:|\n{% for k,label in [('week','Неделя'),('month','Месяц'),('year','Год'),('all','Всего')] -%}\n{% set p=s.periods[k] -%}\n| {{ label }} | {{ p.cycles }} | {{ p.water_l if p.water_l is not none else '—' }} | {{ p.energy_kwh if p.energy_kwh is not none else '—' }} | {{ (p.paired_energy*e+p.paired_water*w/1000)|round(2) if e>0 and w>0 and p.paired_n>0 else '—' }} |\n{% endfor %}\n\n{% for k,label in [('week','Неделя'),('month','Месяц'),('year','Год'),('all','Всего')] %}\n{% set p=s.periods[k] %}\n{% if p.cycles and (p.water_n<p.cycles or p.energy_n<p.cycles or p.paired_n<p.cycles) %}\n{{ label }}: вода {{ p.water_n }}/{{ p.cycles }}, энергия {{ p.energy_n }}/{{ p.cycles }}, оба измерения {{ p.paired_n }}/{{ p.cycles }}.\n{% endif %}\n{% endfor %}\n{% if not s.periods.all.cycles %}Пока нет завершённых моек.{% endif %}\n{% if not (e>0 and w>0) %}Укажите тарифы для расчёта стоимости.{% endif %}\n{% else %}Журнал недоступен.{% endif %}",
               "grid_options": {
                 "columns": "full",
                 "rows": "auto"
@@ -308,38 +280,14 @@
             },
             {
               "type": "markdown",
-              "content": "{% set elec = states('input_number.gv693a65ad_electricity_tariff') | float(0) %}\n{% set water = states('input_number.gv693a65ad_water_tariff') | float(0) %}\n{% set a=state_attr('sensor.gv693a65ad_journal','statistics') %}\n{% if a is mapping and state_attr('sensor.gv693a65ad_journal','ok') == true %}\n{% set p=a.periods['week'] %}\n### Эта неделя\n**{{ p.cycles }}** учтённых циклов\n\n💧 {{ p.water_l if p.water_l is not none else '—' }} л · {{ p.water_n }}/{{ p.cycles }} с данными\n\n⚡ {{ p.energy_kwh if p.energy_kwh is not none else '—' }} кВт·ч · {{ p.energy_n }}/{{ p.cycles }} с данными\n\n{% if elec>0 and water>0 and p.paired_n>0 %}\n**{{ (p.paired_energy*elec+p.paired_water*water/1000)|round(2) }} ₽** · {{ p.paired_n }}/{{ p.cycles }} циклов\n{% else %}\nСтоимость: —{% endif %}\n{% else %}\nДанные журнала недоступны.\n{% endif %}",
-              "grid_options": {
-                "columns": "full",
-                "rows": "auto"
-              }
-            },
-            {
-              "type": "markdown",
-              "content": "{% set elec = states('input_number.gv693a65ad_electricity_tariff') | float(0) %}\n{% set water = states('input_number.gv693a65ad_water_tariff') | float(0) %}\n{% set a=state_attr('sensor.gv693a65ad_journal','statistics') %}\n{% if a is mapping and state_attr('sensor.gv693a65ad_journal','ok') == true %}\n{% set p=a.periods['month'] %}\n### Этот месяц\n**{{ p.cycles }}** учтённых циклов\n\n💧 {{ p.water_l if p.water_l is not none else '—' }} л · {{ p.water_n }}/{{ p.cycles }} с данными\n\n⚡ {{ p.energy_kwh if p.energy_kwh is not none else '—' }} кВт·ч · {{ p.energy_n }}/{{ p.cycles }} с данными\n\n{% if elec>0 and water>0 and p.paired_n>0 %}\n**{{ (p.paired_energy*elec+p.paired_water*water/1000)|round(2) }} ₽** · {{ p.paired_n }}/{{ p.cycles }} циклов\n{% else %}\nСтоимость: —{% endif %}\n{% else %}\nДанные журнала недоступны.\n{% endif %}",
-              "grid_options": {
-                "columns": "full",
-                "rows": "auto"
-              }
-            },
-            {
-              "type": "markdown",
-              "content": "{% set elec = states('input_number.gv693a65ad_electricity_tariff') | float(0) %}\n{% set water = states('input_number.gv693a65ad_water_tariff') | float(0) %}\n{% set a=state_attr('sensor.gv693a65ad_journal','statistics') %}\n{% if a is mapping and state_attr('sensor.gv693a65ad_journal','ok') == true %}\n{% set p=a.periods['year'] %}\n### Этот год\n**{{ p.cycles }}** учтённых циклов\n\n💧 {{ p.water_l if p.water_l is not none else '—' }} л · {{ p.water_n }}/{{ p.cycles }} с данными\n\n⚡ {{ p.energy_kwh if p.energy_kwh is not none else '—' }} кВт·ч · {{ p.energy_n }}/{{ p.cycles }} с данными\n\n{% if elec>0 and water>0 and p.paired_n>0 %}\n**{{ (p.paired_energy*elec+p.paired_water*water/1000)|round(2) }} ₽** · {{ p.paired_n }}/{{ p.cycles }} циклов\n{% else %}\nСтоимость: —{% endif %}\n{% else %}\nДанные журнала недоступны.\n{% endif %}",
-              "grid_options": {
-                "columns": "full",
-                "rows": "auto"
-              }
-            },
-            {
-              "type": "markdown",
-              "content": "{% set elec = states('input_number.gv693a65ad_electricity_tariff') | float(0) %}\n{% set water = states('input_number.gv693a65ad_water_tariff') | float(0) %}\n{% set a=state_attr('sensor.gv693a65ad_journal','statistics') %}\n{% if a is mapping and state_attr('sensor.gv693a65ad_journal','ok') == true %}\n{% set p=a.periods['all'] %}\n### За всё время\n**{{ p.cycles }}** учтённых циклов\n\n💧 {{ p.water_l if p.water_l is not none else '—' }} л · {{ p.water_n }}/{{ p.cycles }} с данными\n\n⚡ {{ p.energy_kwh if p.energy_kwh is not none else '—' }} кВт·ч · {{ p.energy_n }}/{{ p.cycles }} с данными\n\n{% if elec>0 and water>0 and p.paired_n>0 %}\n**{{ (p.paired_energy*elec+p.paired_water*water/1000)|round(2) }} ₽** · {{ p.paired_n }}/{{ p.cycles }} циклов\n{% else %}\nСтоимость: —{% endif %}\n{% else %}\nДанные журнала недоступны.\n{% endif %}",
+              "content": "Календарные периоды. Суммы по доступным измерениям; стоимость по текущим тарифам.",
               "grid_options": {
                 "columns": "full",
                 "rows": "auto"
               }
             }
           ],
-          "column_span": 2
+          "column_span": 1
         },
         {
           "type": "grid",
@@ -359,35 +307,43 @@
               }
             },
             {
-              "type": "heading",
-              "heading": "Средний расход воды",
-              "icon": "mdi:water",
-              "heading_style": "title"
-            },
-            {
-              "type": "markdown",
-              "content": "{% set names = {'auto':'Автоматическая','eco':'ECO','one_hour':'1 час','intensive':'Интенсивная','glass':'Стекло','hygiene':'Гигиена','night':'Ночная','clean':'Самоочистка'} %}\n{% set s=state_attr('sensor.gv693a65ad_journal','statistics') %}\n{% if s is mapping and state_attr('sensor.gv693a65ad_journal','ok') == true %}\n{% set ns=namespace(maximum=0) %}\n{% for p in s.programs if p['water_n']>0 %}\n{% set avg=p['water_l']/p['water_n'] %}\n{% set ns.maximum=[ns.maximum,avg]|max %}\n{% endfor %}\n{% if ns.maximum>0 %}\n{% for p in s.programs if p['water_n']>0 %}\n{% set avg=p['water_l']/p['water_n'] %}\n**{{ names.get(p.program,'Не определена') }}** — {{ avg|round(2) }} л\n\n{{ '█' * ([1,(avg/ns.maximum*16)|round(0)|int]|max) }} · {{ p['water_n'] }} изм.\n{% endfor %}\n{% else %}\nПока нет измерений.\n{% endif %}\n{% else %}\nЖурнал недоступен.\n{% endif %}\n",
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "numeric_state",
+                  "entity": "sensor.gv693a65ad_journal",
+                  "above": 0
+                }
+              ],
+              "card": {
+                "type": "markdown",
+                "content": "{% set names = {'auto':'Автоматическая','eco':'ECO','one_hour':'1 час','intensive':'Интенсивная','glass':'Стекло','hygiene':'Гигиена','night':'Ночная','clean':'Самоочистка'} %}\n{% set s=state_attr('sensor.gv693a65ad_journal','statistics') %}\n{% if s is mapping and state_attr('sensor.gv693a65ad_journal','ok') == true %}\n{% set ns=namespace(maximum=0) %}\n{% for p in s.programs if p['water_n']>0 %}\n{% set avg=p['water_l']/p['water_n'] %}\n{% set ns.maximum=[ns.maximum,avg]|max %}\n{% endfor %}\n{% if ns.maximum>0 %}\n{% for p in s.programs if p['water_n']>0 %}\n{% set avg=p['water_l']/p['water_n'] %}\n**{{ names.get(p.program,'Не определена') }}** — {{ avg|round(2) }} л\n\n{{ '█' * ([1,(avg/ns.maximum*16)|round(0)|int]|max) }} · {{ p['water_n'] }} изм.\n{% endfor %}\n{% else %}\nПока нет измерений.\n{% endif %}\n{% else %}\nЖурнал недоступен.\n{% endif %}\n"
+              },
               "grid_options": {
                 "columns": "full",
                 "rows": "auto"
               }
             },
             {
-              "type": "heading",
-              "heading": "Средний расход энергии",
-              "icon": "mdi:lightning-bolt",
-              "heading_style": "title"
-            },
-            {
-              "type": "markdown",
-              "content": "{% set names = {'auto':'Автоматическая','eco':'ECO','one_hour':'1 час','intensive':'Интенсивная','glass':'Стекло','hygiene':'Гигиена','night':'Ночная','clean':'Самоочистка'} %}\n{% set s=state_attr('sensor.gv693a65ad_journal','statistics') %}\n{% if s is mapping and state_attr('sensor.gv693a65ad_journal','ok') == true %}\n{% set ns=namespace(maximum=0) %}\n{% for p in s.programs if p['energy_n']>0 %}\n{% set avg=p['energy_kwh']/p['energy_n'] %}\n{% set ns.maximum=[ns.maximum,avg]|max %}\n{% endfor %}\n{% if ns.maximum>0 %}\n{% for p in s.programs if p['energy_n']>0 %}\n{% set avg=p['energy_kwh']/p['energy_n'] %}\n**{{ names.get(p.program,'Не определена') }}** — {{ avg|round(2) }} кВт·ч\n\n{{ '█' * ([1,(avg/ns.maximum*16)|round(0)|int]|max) }} · {{ p['energy_n'] }} изм.\n{% endfor %}\n{% else %}\nПока нет измерений.\n{% endif %}\n{% else %}\nЖурнал недоступен.\n{% endif %}\n",
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "numeric_state",
+                  "entity": "sensor.gv693a65ad_journal",
+                  "above": 0
+                }
+              ],
+              "card": {
+                "type": "markdown",
+                "content": "{% set names = {'auto':'Автоматическая','eco':'ECO','one_hour':'1 час','intensive':'Интенсивная','glass':'Стекло','hygiene':'Гигиена','night':'Ночная','clean':'Самоочистка'} %}\n{% set s=state_attr('sensor.gv693a65ad_journal','statistics') %}\n{% if s is mapping and state_attr('sensor.gv693a65ad_journal','ok') == true %}\n{% set ns=namespace(maximum=0) %}\n{% for p in s.programs if p['energy_n']>0 %}\n{% set avg=p['energy_kwh']/p['energy_n'] %}\n{% set ns.maximum=[ns.maximum,avg]|max %}\n{% endfor %}\n{% if ns.maximum>0 %}\n{% for p in s.programs if p['energy_n']>0 %}\n{% set avg=p['energy_kwh']/p['energy_n'] %}\n**{{ names.get(p.program,'Не определена') }}** — {{ avg|round(2) }} кВт·ч\n\n{{ '█' * ([1,(avg/ns.maximum*16)|round(0)|int]|max) }} · {{ p['energy_n'] }} изм.\n{% endfor %}\n{% else %}\nПока нет измерений.\n{% endif %}\n{% else %}\nЖурнал недоступен.\n{% endif %}\n"
+              },
               "grid_options": {
                 "columns": "full",
                 "rows": "auto"
               }
             }
           ],
-          "column_span": 2
+          "column_span": 1
         },
         {
           "type": "grid",
@@ -399,53 +355,216 @@
               "heading_style": "title"
             },
             {
-              "type": "history-graph",
-              "title": "Состояние и этапы",
-              "hours_to_show": 24,
-              "entities": [
-                {
-                  "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
-                  "name": "Состояние"
-                },
-                {
-                  "entity": "sensor.kukhnia_posudomoechnaia_mashina_current_program_phase",
-                  "name": "Этап"
-                },
-                {
-                  "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_door",
-                  "name": "Дверца"
-                }
-              ],
+              "type": "markdown",
+              "content": "{% if states('sensor.gv693a65ad_journal')|int(0)==0 and not is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','running') and not is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','pause') %}Графики появятся при первой мойке.{% else %}Изменения показаний контроллера.{% endif %}",
               "grid_options": {
                 "columns": "full",
                 "rows": "auto"
               }
             },
             {
-              "type": "history-graph",
-              "title": "Накопительный расход воды",
-              "hours_to_show": 168,
-              "entities": [
+              "type": "conditional",
+              "conditions": [
                 {
-                  "entity": "sensor.kukhnia_posudomoechnaia_mashina_total_water_consumption",
-                  "name": "Вода"
+                  "condition": "or",
+                  "conditions": [
+                    {
+                      "condition": "numeric_state",
+                      "entity": "sensor.gv693a65ad_journal",
+                      "above": 0
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+                      "state": "running"
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+                      "state": "pause"
+                    }
+                  ]
                 }
               ],
+              "card": {
+                "type": "history-graph",
+                "title": "Расход в текущей мойке",
+                "hours_to_show": 12,
+                "entities": [
+                  {
+                    "entity": "sensor.kukhnia_posudomoechnaia_mashina_water_consumption_in_running_program",
+                    "name": "Вода"
+                  }
+                ]
+              },
               "grid_options": {
                 "columns": "full",
                 "rows": "auto"
               }
             },
             {
-              "type": "history-graph",
-              "title": "Накопительный расход энергии",
-              "hours_to_show": 168,
-              "entities": [
+              "type": "conditional",
+              "conditions": [
                 {
-                  "entity": "sensor.kukhnia_posudomoechnaia_mashina_total_energy_consumption",
-                  "name": "Энергия"
+                  "condition": "or",
+                  "conditions": [
+                    {
+                      "condition": "numeric_state",
+                      "entity": "sensor.gv693a65ad_journal",
+                      "above": 0
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+                      "state": "running"
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+                      "state": "pause"
+                    }
+                  ]
                 }
               ],
+              "card": {
+                "type": "history-graph",
+                "title": "Энергия в текущей мойке",
+                "hours_to_show": 12,
+                "entities": [
+                  {
+                    "entity": "sensor.kukhnia_posudomoechnaia_mashina_energy_consumption_in_running_program",
+                    "name": "Электроэнергия"
+                  }
+                ]
+              },
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "or",
+                  "conditions": [
+                    {
+                      "condition": "numeric_state",
+                      "entity": "sensor.gv693a65ad_journal",
+                      "above": 0
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+                      "state": "running"
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+                      "state": "pause"
+                    }
+                  ]
+                }
+              ],
+              "card": {
+                "type": "history-graph",
+                "title": "Состояние и этапы",
+                "hours_to_show": 24,
+                "entities": [
+                  {
+                    "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+                    "name": "Состояние"
+                  },
+                  {
+                    "entity": "sensor.kukhnia_posudomoechnaia_mashina_current_program_phase",
+                    "name": "Этап"
+                  },
+                  {
+                    "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_door",
+                    "name": "Дверца"
+                  }
+                ]
+              },
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "or",
+                  "conditions": [
+                    {
+                      "condition": "numeric_state",
+                      "entity": "sensor.gv693a65ad_journal",
+                      "above": 0
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+                      "state": "running"
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+                      "state": "pause"
+                    }
+                  ]
+                }
+              ],
+              "card": {
+                "type": "history-graph",
+                "title": "Накопительный расход воды",
+                "hours_to_show": 168,
+                "entities": [
+                  {
+                    "entity": "sensor.kukhnia_posudomoechnaia_mashina_total_water_consumption",
+                    "name": "Вода"
+                  }
+                ]
+              },
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "or",
+                  "conditions": [
+                    {
+                      "condition": "numeric_state",
+                      "entity": "sensor.gv693a65ad_journal",
+                      "above": 0
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+                      "state": "running"
+                    },
+                    {
+                      "condition": "state",
+                      "entity": "sensor.kukhnia_posudomoechnaia_mashina_device_status",
+                      "state": "pause"
+                    }
+                  ]
+                }
+              ],
+              "card": {
+                "type": "history-graph",
+                "title": "Накопительный расход энергии",
+                "hours_to_show": 168,
+                "entities": [
+                  {
+                    "entity": "sensor.kukhnia_posudomoechnaia_mashina_total_energy_consumption",
+                    "name": "Энергия"
+                  }
+                ]
+              },
               "grid_options": {
                 "columns": "full",
                 "rows": "auto"
@@ -463,11 +582,11 @@
       "path": "settings",
       "icon": "mdi:cog",
       "type": "sections",
-      "max_columns": 4,
+      "max_columns": 3,
       "sections": [
         {
           "type": "grid",
-          "column_span": 2,
+          "column_span": 1,
           "cards": [
             {
               "type": "heading",
@@ -510,7 +629,7 @@
         },
         {
           "type": "grid",
-          "column_span": 2,
+          "column_span": 1,
           "cards": [
             {
               "type": "heading",
@@ -549,7 +668,7 @@
         },
         {
           "type": "grid",
-          "column_span": 2,
+          "column_span": 1,
           "cards": [
             {
               "type": "heading",
@@ -580,7 +699,7 @@
         },
         {
           "type": "grid",
-          "column_span": 2,
+          "column_span": 1,
           "cards": [
             {
               "type": "heading",
@@ -613,7 +732,7 @@
         },
         {
           "type": "grid",
-          "column_span": 4,
+          "column_span": 1,
           "cards": [
             {
               "type": "heading",
@@ -630,13 +749,8 @@
               }
             },
             {
-              "type": "button",
-              "name": "Техническая диагностика",
-              "icon": "mdi:tools",
-              "tap_action": {
-                "action": "navigate",
-                "navigation_path": "/gorenje-dishwasher/diagnostics"
-              },
+              "type": "markdown",
+              "content": "[Открыть техническую диагностику →](/gorenje-dishwasher/diagnostics)",
               "grid_options": {
                 "columns": "full",
                 "rows": "auto"
@@ -653,7 +767,7 @@
       "path": "journal",
       "icon": "mdi:clipboard-list-outline",
       "type": "sections",
-      "max_columns": 4,
+      "max_columns": 3,
       "sections": [
         {
           "type": "grid",
@@ -693,7 +807,7 @@
               }
             }
           ],
-          "column_span": 2
+          "column_span": 1
         }
       ],
       "dense_section_placement": true,
@@ -705,11 +819,11 @@
       "icon": "mdi:tools",
       "subview": true,
       "type": "sections",
-      "max_columns": 4,
+      "max_columns": 3,
       "sections": [
         {
           "type": "grid",
-          "column_span": 2,
+          "column_span": 1,
           "cards": [
             {
               "type": "heading",
@@ -792,7 +906,7 @@
         },
         {
           "type": "grid",
-          "column_span": 2,
+          "column_span": 1,
           "cards": [
             {
               "type": "heading",
