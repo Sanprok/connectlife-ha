@@ -297,6 +297,42 @@ def display(r):
             "start":stamp(r["start"]),"end":stamp(r.get("end")),
             "duration_min":round((r["end"]-r["start"])/60,1) if r.get("end") is not None and r["start_observed"] else None}
 
+def statistics(c, now):
+    local=dt.datetime.fromtimestamp(now,ZoneInfo("Europe/Moscow"))
+    day=local.replace(hour=0,minute=0,second=0,microsecond=0)
+    bounds={"week":(day-dt.timedelta(days=day.weekday())).timestamp(),
+            "month":day.replace(day=1).timestamp(),
+            "year":day.replace(month=1,day=1).timestamp()}
+    # A cycle's period is based on observed end. Report separately the
+    # coverage of measured values; do not zero-fill missing measurements.
+    q="""WITH valid AS (
+      SELECT json_extract(data,'$.program') AS program,
+             json_extract(data,'$.end') AS ended,
+             json_extract(data,'$.state') AS status,
+             json_extract(data,'$.water_l') AS water,
+             json_extract(data,'$.energy_kwh') AS energy,
+             CASE WHEN json_extract(data,'$.start_observed')=1
+                  AND json_extract(data,'$.gap')=0
+                  THEN (json_extract(data,'$.end')-json_extract(data,'$.start'))/60.0 END AS minutes
+      FROM runs WHERE json_extract(data,'$.state') IN ('finished','counter_recorded')
+      AND id != ?
+    ) """
+    agg="""count(*) AS cycles, count(water) AS water_n, sum(water) AS water_l,
+        count(energy) AS energy_n, sum(energy) AS energy_kwh,
+        count(minutes) AS duration_n, avg(minutes) AS avg_minutes,
+        count(CASE WHEN water IS NOT NULL AND energy IS NOT NULL THEN 1 END) AS paired_n,
+        sum(CASE WHEN water IS NOT NULL AND energy IS NOT NULL THEN water END) AS paired_water,
+        sum(CASE WHEN water IS NOT NULL AND energy IS NOT NULL THEN energy END) AS paired_energy"""
+    excluded=get_model(c)["active_id"] or -1
+    def rows(sql,args):
+        cur=c.execute(sql,args)
+        keys=[d[0] for d in cur.description]
+        return [{k:round(v,3) if isinstance(v,float) else v for k,v in zip(keys,row)} for row in cur.fetchall()]
+    periods={k:rows(q+"SELECT "+agg+" FROM valid WHERE ended>=? AND ended<=?",(excluded,t,now))[0] for k,t in bounds.items()}
+    periods["all"]=rows(q+"SELECT "+agg+" FROM valid WHERE ended<=?",(excluded,now))[0]
+    by_program=rows(q+"SELECT program, "+agg+" FROM valid WHERE ended<=? GROUP BY program ORDER BY program",(excluded,now))
+    return {"periods":periods,"programs":by_program}
+
 def report(c):
     m=get_model(c)
     excluded=m["active_id"] or -1
@@ -304,7 +340,7 @@ def report(c):
     finished=[json.loads(r[0]) for r in c.execute("SELECT data FROM runs WHERE id!=? ORDER BY id DESC LIMIT 15",(excluded,))]
     exceptions=[json.loads(x[0]) for x in c.execute("SELECT data FROM exceptions ORDER BY id DESC LIMIT 5")]
     return {"ok":True,"observed":observed,"confirmed":confirmed,
-            "counter":m["accounted_count"],"recent":[display(r) for r in finished[:15]],
+            "counter":m["accounted_count"],"statistics":statistics(c,time.time()),"recent":[display(r) for r in finished[:15]],
             "active":display(get_run(c,m["active_id"])) if m["active_id"] else None,
             "exceptions":[{**x,"time":stamp(x["time"])} for x in exceptions],
             "exception_count":c.execute("SELECT count(*) FROM exceptions").fetchone()[0]}

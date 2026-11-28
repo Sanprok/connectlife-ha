@@ -1,0 +1,145 @@
+[
+  {
+    "id": "gv693a65ad_alerts_v1",
+    "alias": "Посудомойка — расходники и неисправности",
+    "mode": "queued",
+    "max": 50,
+    "triggers": [
+      {
+        "trigger": "state",
+        "entity_id": [
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f12_water_inlet_fault_1",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_auto_dose_refill",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f11_water_outlet_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f10_overfilling_water_1",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_rinse_aid_refill_2",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_clean_the_filters",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f46",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f45_diverter_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f40_inlet_valve_leakage",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f44",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f43_pressure_sensor_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f42_temperature_sensor_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f41_heater_fault_1",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_run_self_cleaning",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_fill_salt",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f56_circulation_pump_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f54_overfilling_water_2",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f52_water_level_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f69",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f68_drain_pump_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f67_water_inlet_fault_2",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f62",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f61",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f65_display_board_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f72",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f75",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f74"
+        ],
+        "to": "on",
+        "id": "raise"
+      },
+      {
+        "trigger": "state",
+        "entity_id": [
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f12_water_inlet_fault_1",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_auto_dose_refill",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f11_water_outlet_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f10_overfilling_water_1",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_rinse_aid_refill_2",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_clean_the_filters",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f46",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f45_diverter_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f40_inlet_valve_leakage",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f44",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f43_pressure_sensor_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f42_temperature_sensor_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f41_heater_fault_1",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_run_self_cleaning",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_fill_salt",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f56_circulation_pump_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f54_overfilling_water_2",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f52_water_level_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f69",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f68_drain_pump_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f67_water_inlet_fault_2",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f62",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f61",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_f65_display_board_fault",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f72",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f75",
+          "binary_sensor.kukhnia_posudomoechnaia_mashina_error_f74"
+        ],
+        "to": "off",
+        "id": "clear"
+      }
+    ],
+    "actions": [
+      {
+        "choose": [
+          {
+            "conditions": [
+              {
+                "condition": "trigger",
+                "id": "raise"
+              }
+            ],
+            "sequence": [
+              {
+                "action": "persistent_notification.create",
+                "data": {
+                  "notification_id": "gv693a65ad_alert_{{ trigger.entity_id.split('.')[1] }}",
+                  "title": "Gorenje — требуется внимание",
+                  "message": "{{ trigger.to_state.attributes.friendly_name or trigger.entity_id }}. [Открыть панель](/gorenje-dishwasher/control)"
+                }
+              }
+            ]
+          },
+          {
+            "conditions": [
+              {
+                "condition": "trigger",
+                "id": "clear"
+              }
+            ],
+            "sequence": [
+              {
+                "action": "persistent_notification.dismiss",
+                "data": {
+                  "notification_id": "gv693a65ad_alert_{{ trigger.entity_id.split('.')[1] }}"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gv693a65ad_cycle_complete_v1",
+    "alias": "Посудомойка — итог мойки",
+    "mode": "queued",
+    "triggers": [
+      {
+        "trigger": "state",
+        "entity_id": "sensor.gv693a65ad_journal"
+      }
+    ],
+    "conditions": [
+      {
+        "condition": "template",
+        "value_template": "{% set before=trigger.from_state %}\n{% set after=trigger.to_state %}\n{% if before is none or after is none or before.attributes.get('ok') != true or after.attributes.get('ok') != true %}\nfalse\n{% else %}\n{% set rows=after.attributes.get('recent',[]) %}\n{% set previous=before.attributes.get('recent',[]) %}\n{% if rows and rows[0].state == 'finished' %}\n{{ not (previous | selectattr('id','eq',rows[0].id) | selectattr('state','eq','finished') | list) }}\n{% else %}false{% endif %}\n{% endif %}"
+      }
+    ],
+    "actions": [
+      {
+        "action": "persistent_notification.create",
+        "data": {
+          "notification_id": "gv693a65ad_last_cycle",
+          "title": "Gorenje — мойка завершена",
+          "message": "{% set r=trigger.to_state.attributes.recent[0] %}\n{% set names={'auto':'Автоматическая','eco':'ECO','one_hour':'1 час','intensive':'Интенсивная','glass':'Стекло','hygiene':'Гигиена','night':'Ночная','clean':'Самоочистка'} %}\n{{ names.get(r.program,'Программа не определена') }}. Вода: {{ (r.water_l|string ~ ' л') if r.water_l is not none else 'нет данных' }}. Электроэнергия: {{ (r.energy_kwh|string ~ ' кВт·ч') if r.energy_kwh is not none else 'нет данных' }}. [Журнал моек](/gorenje-dishwasher/journal)"
+        }
+      }
+    ]
+  }
+]

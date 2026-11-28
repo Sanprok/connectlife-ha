@@ -15,7 +15,8 @@
         "active",
         "exceptions",
         "exception_count",
-        "error"
+        "error",
+        "statistics"
       ]
     }
   }

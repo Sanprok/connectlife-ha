@@ -1,0 +1,20 @@
+{
+  "gv693a65ad_electricity_tariff": {
+    "name": "Электроэнергия",
+    "min": 0,
+    "max": 1000,
+    "step": 0.01,
+    "mode": "box",
+    "unit_of_measurement": "₽/кВт·ч",
+    "icon": "mdi:lightning-bolt"
+  },
+  "gv693a65ad_water_tariff": {
+    "name": "Вода и водоотведение",
+    "min": 0,
+    "max": 10000,
+    "step": 0.01,
+    "mode": "box",
+    "unit_of_measurement": "₽/м³",
+    "icon": "mdi:water"
+  }
+}
