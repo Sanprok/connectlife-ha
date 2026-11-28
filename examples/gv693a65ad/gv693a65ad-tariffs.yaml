@@ -16,5 +16,14 @@
     "mode": "box",
     "unit_of_measurement": "₽/м³",
     "icon": "mdi:water"
+  },
+  "gv693a65ad_delay_hours": {
+    "name": "Желаемая отсрочка",
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "mode": "box",
+    "unit_of_measurement": "ч",
+    "icon": "mdi:timer-outline"
   }
 }

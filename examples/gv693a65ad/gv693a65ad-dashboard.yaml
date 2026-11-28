@@ -46,22 +46,22 @@
                   "icon": "mdi:play",
                   "tap_action": {
                     "action": "perform-action",
-                    "perform_action": "button.press",
+                    "perform_action": "script.turn_on",
                     "target": {
-                      "entity_id": "button.kukhnia_posudomoechnaia_mashina_start"
+                      "entity_id": "script.gv693a65ad_start"
                     },
                     "confirmation": {
-                      "text": "Запустить выбранную программу? Проверьте загрузку, дверцу и подачу воды."
+                      "text": "Запустить программу (с установленной отсрочкой, если она включена)? Проверьте загрузку и подачу воды."
                     }
                   },
                   "icon_tap_action": {
                     "action": "perform-action",
-                    "perform_action": "button.press",
+                    "perform_action": "script.turn_on",
                     "target": {
-                      "entity_id": "button.kukhnia_posudomoechnaia_mashina_start"
+                      "entity_id": "script.gv693a65ad_start"
                     },
                     "confirmation": {
-                      "text": "Запустить выбранную программу? Проверьте загрузку, дверцу и подачу воды."
+                      "text": "Запустить программу (с установленной отсрочкой, если она включена)? Проверьте загрузку и подачу воды."
                     }
                   },
                   "hide_state": true
@@ -136,7 +136,7 @@
             },
             {
               "type": "markdown",
-              "content": "**Автооткрытие дверцы (TotalDry):** {{ 'Включено' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_selected_program_auto_door_open','on') else 'Выключено' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_selected_program_auto_door_open','off') else 'Нет данных' }}\n\n**Отложенный запуск:** {{ 'Включён' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','on') else 'Выключен' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','off') else 'Нет данных' }}\n{% if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','on') and has_value('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time') %}\nЗаданная отсрочка: {{ states('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time') }} ч\n{% endif %}\n\nИзменение этих функций пока доступно на самой машине.",
+              "content": "{% if states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['hygiene','clean'] %}\n**TotalDry:** недоступно для выбранной программы.\n{% else %}\n**Автооткрытие дверцы (TotalDry):** {{ 'Включено' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_selected_program_auto_door_open','on') else 'Выключено' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_selected_program_auto_door_open','off') else 'Нет данных' }}\n{% endif %}\n\n**Отложенный запуск:** {{ 'Включён' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','on') else 'Выключен' if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','off') else 'Нет данных' }}\n{% if is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','on') and has_value('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time') %}\nЗаданная отсрочка: {{ states('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time') }} ч\n{% endif %}\n\nTotalDry пока изменяется на самой машине. По инструкции недоступно для «Гигиены» и самоочистки.",
               "grid_options": {
                 "columns": "full",
                 "rows": "auto"
@@ -160,6 +160,53 @@
                 "columns": "full",
                 "rows": "auto"
               }
+            },
+            {
+              "type": "entities",
+              "title": "Отложенный запуск — проверка",
+              "show_header_toggle": false,
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              },
+              "entities": [
+                {
+                  "entity": "input_number.gv693a65ad_delay_hours",
+                  "name": "Через сколько часов (0 — отмена)"
+                },
+                {
+                  "entity": "binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start",
+                  "name": "Отсрочка на машине"
+                },
+                {
+                  "entity": "sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time",
+                  "name": "Осталось до запуска"
+                },
+                {
+                  "type": "button",
+                  "name": "Применить отсрочку",
+                  "icon": "mdi:timer-edit",
+                  "action_name": "Применить",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.turn_on",
+                    "target": {
+                      "entity_id": "script.gv693a65ad_set_delay"
+                    },
+                    "confirmation": {
+                      "text": "Отправить настройку отсрочки? Эта команда пока не проверена на данной модели. Подготовьте машину к мойке."
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "markdown",
+              "grid_options": {
+                "columns": "full",
+                "rows": "auto"
+              },
+              "content": "Отсрочка 1–24 ч. 0 — отмена до запуска. Сначала разрешите дистанционный запуск на машине и закройте дверцу. Применение настройки не отправляет команду Start; после подтверждения показаний используйте отдельную кнопку запуска. Проверка на GV693A65AD ещё не проводилась. Самоочистка не поддерживает отсрочку."
             }
           ]
         },

@@ -1,0 +1,131 @@
+{
+  "gv693a65ad_set_delay": {
+    "alias": "Посудомойка — установить отсрочку (проверка)",
+    "mode": "single",
+    "icon": "mdi:timer-edit-outline",
+    "sequence": [
+      {
+        "variables": {
+          "requested": "{{ states('input_number.gv693a65ad_delay_hours')|float(-1) }}"
+        }
+      },
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','off') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_remote_control','on') and states('sensor.kukhnia_posudomoechnaia_mashina_current_program_phase') in ['program_not_selected','program_selected','idle'] and states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night'] and has_value('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start') and has_value('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time') and has_value('input_number.gv693a65ad_delay_hours') and requested is number and requested>=0 and requested<=24 and requested==requested|int and is_state('script.gv693a65ad_start','off') }}"
+          }
+        ],
+        "then": [
+          {
+            "if": [
+              {
+                "condition": "template",
+                "value_template": "{{ (requested==0 and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','off')) or (requested>0 and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','on') and states('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time')|int(-1)==requested) }}"
+              }
+            ],
+            "then": [
+              {
+                "action": "persistent_notification.create",
+                "data": {
+                  "notification_id": "gv693a65ad_delay_result",
+                  "title": "Gorenje — отложенный запуск",
+                  "message": "Отсрочка уже соответствует выбранному значению. Команда не отправлена."
+                }
+              },
+              {
+                "stop": "Requested delay already observed"
+              }
+            ]
+          },
+          {
+            "action": "connectlife.update",
+            "data": {
+              "device_id": "{{ device_id('sensor.kukhnia_posudomoechnaia_mashina_device_status') }}",
+              "data": {
+                "Delay_start_status": "{{ 1 if requested>0 else 0 }}",
+                "Delay_start_time": "{{ requested|int }}"
+              }
+            }
+          },
+          {
+            "wait_template": "{{ (requested==0 and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','off') and states('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time')|int(-1)==0) or (requested>0 and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_delay_start','on') and states('sensor.kukhnia_posudomoechnaia_mashina_delay_start_set_time')|int(-1)==requested) }}",
+            "timeout": "00:01:20",
+            "continue_on_timeout": true
+          },
+          {
+            "if": [
+              {
+                "condition": "template",
+                "value_template": "{{ wait.completed }}"
+              }
+            ],
+            "then": [
+              {
+                "action": "persistent_notification.create",
+                "data": {
+                  "notification_id": "gv693a65ad_delay_result",
+                  "title": "Gorenje — отложенный запуск",
+                  "message": "Показания контроллера подтверждают настройку: {{ requested|int }} ч. Команда запуска не отправлялась."
+                }
+              }
+            ],
+            "else": [
+              {
+                "action": "persistent_notification.create",
+                "data": {
+                  "notification_id": "gv693a65ad_delay_result",
+                  "title": "Gorenje — отложенный запуск",
+                  "message": "Контроллер не подтвердил отсрочку. Проверьте показания и панель машины. Автоматический повтор не выполнялся."
+                }
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "action": "persistent_notification.create",
+            "data": {
+              "notification_id": "gv693a65ad_delay_result",
+              "title": "Gorenje — отложенный запуск",
+              "message": "Настройка не отправлена: проверьте закрытие дверцы, разрешение дистанционного запуска, состояние ожидания, программу и значение 0–24 ч."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "gv693a65ad_start": {
+    "alias": "Посудомойка — запустить выбранную программу",
+    "mode": "single",
+    "icon": "mdi:play",
+    "sequence": [
+      {
+        "if": [
+          {
+            "condition": "template",
+            "value_template": "{{ is_state('sensor.kukhnia_posudomoechnaia_mashina_device_status','idle') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_door','off') and is_state('binary_sensor.kukhnia_posudomoechnaia_mashina_remote_control','on') and has_value('select.kukhnia_posudomoechnaia_mashina_selected_program') and states('select.kukhnia_posudomoechnaia_mashina_selected_program') in ['auto', 'eco', 'one_hour', 'intensive', 'glass', 'hygiene', 'night', 'clean'] and states('button.kukhnia_posudomoechnaia_mashina_start')!='unavailable' and is_state('script.gv693a65ad_set_delay','off') }}"
+          }
+        ],
+        "then": [
+          {
+            "action": "button.press",
+            "target": {
+              "entity_id": "button.kukhnia_posudomoechnaia_mashina_start"
+            }
+          }
+        ],
+        "else": [
+          {
+            "action": "persistent_notification.create",
+            "data": {
+              "notification_id": "gv693a65ad_delay_result",
+              "title": "Gorenje — отложенный запуск",
+              "message": "Запуск не отправлен: проверьте дверцу, разрешение дистанционного запуска и состояние машины."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
